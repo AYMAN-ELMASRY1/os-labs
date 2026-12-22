@@ -1,9 +1,10 @@
-# OS LABS | AYMAN EDITION
+# OS LABS
 
-```
+موقع تفاعلي لمراجعة تجارب Operating Systems: شرح اللابات، أمثلة C#، مساحة لتشغيل الكود، واختبار سريع.
+
+```bash
 npm install
 npm run dev
 ```
 
-المحتوى كله في `src/data.ts`.
-النشر: Settings > Pages > Source: GitHub Actions.
+المحتوى في `src/data.ts`. الموقع منشور عبر GitHub Pages باستخدام GitHub Actions.

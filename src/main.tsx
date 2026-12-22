@@ -1,7 +1,7 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { HashRouter, Routes, Route, NavLink, Link, useParams } from 'react-router-dom'
-import { Copy, Check, Cpu } from 'lucide-react'
+import { Copy, Check, Cpu, Code2, BookOpenCheck, ArrowRight, RotateCcw, CircleCheck, CircleX, Sparkles } from 'lucide-react'
 import { labs, type Code } from './data'
 import './index.css'
 
@@ -32,8 +32,9 @@ function Home(p: P) {
   const count = labs.filter(l => s.done[l.n]).length
   const last = labs.find(l => l.n === s.last)
   return <>
-    <header className="py-8"><h1 dir="ltr" className="text-4xl md:text-6xl font-bold text-right">Welcome Back, Ayman</h1>
-      <p dir="ltr" className="text-cyan-300 text-xl text-right">Master Your OS Practical Exam</p></header>
+    <header className="home-hero py-8"><span className="eyebrow">OS LABS · PRACTICAL PREP</span><h1 className="text-4xl md:text-6xl font-bold text-right">جاهز للعملي؟</h1>
+      <p className="text-cyan-200 text-xl text-right">افهم الفكرة، جرّب الكود، واختبر نفسك</p>
+      <div className="flex flex-wrap gap-3 mt-5"><Link className="btn btn-primary" to="/compiler"><Code2 size={17}/> جرّب الكود</Link><Link className="btn" to="/quiz"><BookOpenCheck size={17}/> ابدأ اختبار سريع</Link></div></header>
     <div className="glass mb-6"><div className="flex justify-between"><b>الذاكرة المحجوزة بالمذاكرة</b><span dir="ltr">{count} / 6 · {Math.round(count / 6 * 100)}%</span></div>
       <div className="grid grid-cols-6 gap-1 mt-3" role="progressbar" aria-valuenow={count} aria-valuemax={6}>{labs.map((l, i) => <div key={l.n} className={`h-8 rounded-md transition-all duration-500 ${i < count ? 'bg-cyan-400' : 'bg-white/10'}`} />)}</div>
       {last && <p className="mt-3">آخر لاب فتحته: <Link className="text-cyan-300 underline" to={'/lab/' + last.n}>Lab {last.n} {last.name}</Link></p>}</div>
@@ -87,19 +88,76 @@ function Revision() {
   const [q, setQ] = useState('')
   const k = q.trim().toLowerCase()
   const list = labs.map(l => ({ l, f: l.fns.filter(f => (l.name + f.join(' ')).toLowerCase().includes(k)) })).filter(x => x.f.length)
-  return <><h1 className="text-3xl font-bold mb-3">مراجعة سريعة</h1><input type="search" className="w-full mb-4" placeholder="Search: Join, Kill, offset..." value={q} onChange={e => setQ(e.target.value)} />
-    {!list.length && <p>مفيش نتيجة، جرّب اسم دالة تاني.</p>}
-    {list.map(({ l, f }) => <details key={l.n + !!k} className="glass mb-3" open={!!k}><summary className="cursor-pointer font-bold">Lab {l.n}: {l.name}</summary>
-      <p>{l.sum}</p><Fns f={f} />{l.formulas && <List t="القوانين" items={l.formulas} />}<List t="البرامج" items={l.codes.map(c => `${c.title}: ${c.why}`)} /><List t="فخاخ" items={l.bad} /><p><b>{l.trick}</b></p><Link className="btn" to={'/lab/' + l.n}>افتح الأكواد</Link></details>)}</>
+  return <section className="page-stack">
+    <header className="page-hero"><span className="eyebrow"><Sparkles size={14}/> مراجعة من غير دوشة</span><h1>لمّ المنهج بسرعة</h1><p>اختار اللاب اللي محتاجه، أو دوّر باسم دالة أو فكرة.</p>
+      <label className="search-box"><span>⌕</span><input type="search" aria-label="بحث في المراجعة" placeholder="مثال: Join أو offset أو CPU..." value={q} onChange={e => setQ(e.target.value)} />{q && <button className="clear-search" onClick={() => setQ('')} aria-label="مسح البحث">×</button>}</label>
+    </header>
+    <div className="revision-grid">{list.map(({ l, f }) => <details key={l.n} className="revision-card" open={!!k}>
+      <summary><span className="lab-number">LAB {l.n}</span><span className="revision-title"><b>{l.name}</b><small>{l.sum}</small></span><span className="summary-count">{f.length} نقطة</span><span className="chevron">⌄</span></summary>
+      <div className="revision-content"><h3>الأوامر المهمة</h3><div className="function-grid">{f.map(([a,b]) => <article className="function-card" key={a}><code>{a}</code><p>{b}</p></article>)}</div>
+        {l.formulas && <><h3>القوانين</h3><div className="formula-list">{l.formulas.map(x => <code key={x}>{x}</code>)}</div></>}
+        <div className="revision-columns"><div><h3>خلي بالك من</h3><ul>{l.bad.map(x => <li key={x}>{x}</li>)}</ul></div><div className="memory-tip"><b>افتكرها كده</b><p>{l.trick}</p></div></div>
+        <Link className="btn" to={'/lab/' + l.n}>افتح شرح اللاب <ArrowRight size={15}/></Link></div>
+    </details>)}</div>
+    {!list.length && <div className="empty-state"><span>⌕</span><h2>ملقيناش نتيجة</h2><p>جرّب اسم دالة تاني، أو امسح البحث عشان تشوف كل اللابات.</p><button className="btn" onClick={() => setQ('')}>عرض كل اللابات</button></div>}
+  </section>
+}
+
+const quizBank = [
+  { lab:'02', q:'GetProcessesByName("notepad") بياخد الاسم بإيه؟', options:['notepad.exe','notepad','Notepad Process'], answer:1, why:'الدالة بتاخد اسم العملية من غير امتداد .exe.' },
+  { lab:'02', q:'أنهي خاصية بترجع رقم العملية؟', options:['ProcessName','Id','WorkingSet64'], answer:1, why:'Id هو رقم PID للعملية.' },
+  { lab:'03', q:'إيه اللي بيخلي البرنامج يستنى Thread لحد ما يخلص؟', options:['Sleep()','Start()','Join()'], answer:2, why:'Join يوقف الـ Thread الحالي لحد انتهاء الـ Thread المستهدف.' },
+  { lab:'03', q:'Thread.Sleep(500) بيوقف مين؟', options:['كل البرنامج','الـ Thread الحالي','الـ OS'], answer:1, why:'Sleep بيوقف الـ Thread اللي بينفذ الاستدعاء فقط.' },
+  { lab:'04', q:'إيه الفرق الأساسي بين WriteAllText و AppendAllText؟', options:['الأولى تستبدل المحتوى والثانية تزود عليه','الاتنين بيقروا الملف','الثانية تمسح الملف'], answer:0, why:'Write تستبدل المحتوى، وAppend تزود في آخره.' },
+  { lab:'04', q:'ReadAllLines بترجع إيه؟', options:['string واحد','string[]','FileStream'], answer:1, why:'كل سطر بيكون عنصر في array من strings.' },
+  { lab:'05', q:'في FCFS، العملية التالية بتتحدد بناءً على إيه؟', options:['أقل Burst Time','ترتيب الوصول AT','أعلى PID'], answer:1, why:'FCFS ينفذ العمليات بترتيب وقت الوصول.' },
+  { lab:'05', q:'قانون Waiting Time الصحيح هو؟', options:['WT = CT + AT','WT = TAT − BT','WT = BT − AT'], answer:1, why:'وقت الانتظار = وقت الدوران − وقت التنفيذ.' },
+  { lab:'06', q:'في اللاب، إمتى بنستدعي Signal؟', options:['بعد ما نخلص الـ critical section','قبل Wait','وقت إنشاء Thread'], answer:0, why:'Signal يحرر المورد بعد انتهاء الجزء الحرج.' },
+  { lab:'06', q:'MySemaphore في المثال التعليمي فيها مشكلة أساسية إيه؟', options:['بتحتاج إنترنت','الفحص والتغيير مش atomic','مش بتستخدم int'], answer:1, why:'الفحص والتعديل المنفصلين ممكن يسمحوا بتداخل Threadين.' },
+  { lab:'07', q:'لو Logical Address = 250 وحجم الصفحة 100، الـ offset كام؟', options:['0','50','2'], answer:1, why:'250 % 100 = 50.' },
+  { lab:'07', q:'العنوان الفعلي بيتحسب إزاي؟', options:['Page + Offset','Frame × PageSize + Offset','Frame + PageSize'], answer:1, why:'نضرب رقم الـ frame في حجم الصفحة ثم نضيف الإزاحة.' },
+]
+
+function Quiz() {
+  const [round, setRound] = useState(0)
+  const [index, setIndex] = useState(0)
+  const [choice, setChoice] = useState<number | null>(null)
+  const [score, setScore] = useState(0)
+  const [answers, setAnswers] = useState<number[]>([])
+  const questions = round ? quizBank : []
+  const current = questions[index]
+  const finished = round > 0 && index >= questions.length
+  const start = () => { setRound(x => x + 1); setIndex(0); setChoice(null); setScore(0); setAnswers([]) }
+  const next = () => { if (choice === null || !current) return; if (choice === current.answer) setScore(x => x + 1); setAnswers(x => [...x, choice]); setIndex(x => x + 1); setChoice(null) }
+  return <section className="page-stack">
+    <header className="page-hero quiz-hero"><span className="eyebrow"><BookOpenCheck size={14}/> تدريب عملي</span><h1>اختبر فهمك</h1><p>12 سؤال من اللابات. اختار إجابة وشوف السبب فوراً.</p></header>
+    {!round && <div className="quiz-start glass"><div className="quiz-icon"><BookOpenCheck size={28}/></div><h2>جاهز تبدأ؟</h2><p>الاختبار بيغطي Processes وThreads والملفات والجدولة والـSemaphore والـPaging.</p><button className="btn btn-primary" onClick={start}>ابدأ الاختبار <ArrowRight size={16}/></button></div>}
+    {!!round && !finished && current && <div className="quiz-panel glass"><div className="quiz-meta"><span>السؤال {index + 1} من {questions.length}</span><span>LAB {current.lab}</span></div><div className="quiz-progress"><span style={{width:`${(index / questions.length) * 100}%`}}/></div><h2 className="quiz-question">{current.q}</h2><div className="answer-list">{current.options.map((option, i) => <button key={option} className={`answer-option ${choice === i ? 'chosen' : ''} ${choice !== null && i === current.answer ? 'correct' : ''} ${choice === i && i !== current.answer ? 'incorrect' : ''}`} onClick={() => choice === null && setChoice(i)}><span className="answer-letter">{String.fromCharCode(65+i)}</span><span>{option}</span>{choice !== null && i === current.answer && <CircleCheck size={19} />}{choice === i && i !== current.answer && <CircleX size={19} />}</button>)}</div>
+      {choice !== null && <div className={`answer-feedback ${choice === current.answer ? 'is-correct' : 'is-wrong'}`}><b>{choice === current.answer ? 'إجابة صحيحة!' : 'قريب، الإجابة الصح اتحددت فوق.'}</b><p>{current.why}</p></div>}
+      <button className="btn btn-primary mt-5" disabled={choice === null} onClick={next}>{index === questions.length - 1 ? 'عرض النتيجة' : 'السؤال التالي'} <ArrowRight size={16}/></button></div>}
+    {finished && <div className="quiz-result glass"><div className="result-score">{score}<small> / {questions.length}</small></div><span className="eyebrow">خلصت الاختبار</span><h2>{score >= 10 ? 'ممتاز، جاهز للعملي!' : score >= 7 ? 'شغل حلو، راجع كام نقطة.' : 'مفيش مشكلة، المراجعة هتظبطك.'}</h2><p>إجابات صحيحة: {score} من {questions.length}</p><div className="result-actions"><button className="btn btn-primary" onClick={start}><RotateCcw size={16}/> جرّب تاني</button><Link className="btn" to="/revision">راجع اللابات</Link></div></div>}
+  </section>
+}
+
+const completeExamples = labs.flatMap(l => l.codes.filter(c => c.full).map(c => ({label:`Lab ${l.n} · ${c.title}`, code:c.code})))
+const starter = `using System;\n\nclass Program\n{\n    static void Main()\n    {\n        Console.WriteLine("Hello, OS Labs!");\n    }\n}`
+function Compiler() {
+  const frame = useRef<HTMLIFrameElement | null>(null)
+  const [selected, setSelected] = useState(-1)
+  const sendCode = (code: string) => frame.current?.contentWindow?.postMessage({eventType:'populateCode', language:'csharp', files:[{name:'Program.cs', content:code}], stdin:'', result:{}}, 'https://onecompiler.com')
+  return <section className="page-stack">
+    <header className="page-hero compiler-hero"><span className="eyebrow"><Code2 size={14}/> مساحة التجربة</span><h1>اكتب وشغّل الكود</h1><p>محرر C# مدمج. جرّب المثال أو اكتب برنامجك وشغّله من نفس الصفحة.</p><div className="compiler-toolbar"><label>أمثلة كاملة <select value={selected} onChange={e => setSelected(Number(e.target.value))}><option value={-1}>اختار مثال جاهز</option>{completeExamples.map((x,i)=><option key={x.label} value={i}>{x.label}</option>)}</select></label><button className="btn" disabled={selected < 0} onClick={() => sendCode(completeExamples[selected]?.code || starter)}>حمّل المثال</button></div><p className="compiler-note">ملاحظة: الكود بيتبعت إلى OneCompiler لتشغيله. متحطش بيانات شخصية أو أسرار في المحرر.</p></header>
+    <div className="compiler-frame"><iframe title="محرر C# وتشغيل الأكواد" src="https://onecompiler.com/embed/csharp?theme=dark" allow="clipboard-read; clipboard-write" loading="lazy" ref={frame} onLoad={() => sendCode(starter)} /></div>
+  </section>
 }
 
 function App() {
   const [s, set] = useState(load)
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(s)) } catch { /* storage blocked */ } }, [s])
   return <HashRouter><div className="max-w-6xl mx-auto p-4">
-    <nav className="glass !py-2 flex flex-wrap gap-2 items-center mb-4"><Cpu className="text-cyan-300" /><b dir="ltr" className="me-auto">OS LABS | AYMAN EDITION</b>
-      {[['/', 'الرئيسية'], ['/lab/02', 'اللابات'], ['/revision', 'مراجعة']].map(([to, t]) => <NavLink key={to} to={to} end className={({ isActive }) => 'btn ' + (isActive ? 'on' : '')}>{t}</NavLink>)}</nav>
-    <Routes><Route path="/lab/:id" element={<Explorer s={s} set={set} />} /><Route path="/revision" element={<Revision />} /><Route path="*" element={<Home s={s} set={set} />} /></Routes>
+    <nav className="glass site-nav !py-2 flex flex-wrap gap-2 items-center mb-4"><Cpu className="text-cyan-300" /><b dir="ltr" className="me-auto">OS LABS</b>
+      {[[ '/', 'الرئيسية'], ['/lab/02', 'اللابات'], ['/compiler', 'جرّب الكود'], ['/quiz', 'اختبار'], ['/revision', 'مراجعة']].map(([to, t]) => <NavLink key={to} to={to} end className={({ isActive }) => 'btn ' + (isActive ? 'on' : '')}>{t}</NavLink>)}</nav>
+    <Routes><Route path="/lab/:id" element={<Explorer s={s} set={set} />} /><Route path="/compiler" element={<Compiler />} /><Route path="/quiz" element={<Quiz />} /><Route path="/revision" element={<Revision />} /><Route path="*" element={<Home s={s} set={set} />} /></Routes>
     <footer dir="ltr" className="text-center text-sm tracking-widest text-cyan-300 py-8">POWERED BY AYMAN EL-MASRY</footer>
   </div></HashRouter>
 }
