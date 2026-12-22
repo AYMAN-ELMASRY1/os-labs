@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { HashRouter, Routes, Route, NavLink, Link, useParams } from 'react-router-dom'
-import { Copy, Check, Cpu, Code2, BookOpenCheck, ArrowRight, RotateCcw, CircleCheck, CircleX, Sparkles } from 'lucide-react'
+import { Copy, Check, Cpu, BookOpenCheck, ArrowRight, RotateCcw, CircleCheck, CircleX, Sparkles } from 'lucide-react'
 import { labs, type Code } from './data'
 import './index.css'
 
@@ -18,7 +18,7 @@ const hl = (src: string) => src.split(/(\/\/.*|[$@]?"(?:\\.|[^"\\])*"|\b(?:using
 
 function CodeCard({ c }: { c: Code }) {
   const [msg, setMsg] = useState('Copy')
-  return <div className="glass my-4">
+  return <div className="glass my-4 lab-code-card">
     <div className="flex justify-between gap-2 flex-wrap items-center mb-2"><b dir="ltr">{c.title}</b>
       <span className="text-sm text-cyan-300">{c.full ? 'برنامج كامل' : 'جزء من برنامج'}</span>
       <button className="btn text-sm" onClick={() => navigator.clipboard.writeText(c.code).then(() => setMsg('Copied'), () => setMsg('انسخ يدوي'))}>{msg === 'Copied' ? <Check size={14} /> : <Copy size={14} />}{msg}</button></div>
@@ -33,8 +33,8 @@ function Home(p: P) {
   const last = labs.find(l => l.n === s.last)
   return <>
     <header className="home-hero py-8"><span className="eyebrow">OS LABS · PRACTICAL PREP</span><h1 className="text-4xl md:text-6xl font-bold text-right">جاهز للعملي؟</h1>
-      <p className="text-cyan-200 text-xl text-right">افهم الفكرة، جرّب الكود، واختبر نفسك</p>
-      <div className="flex flex-wrap gap-3 mt-5"><Link className="btn btn-primary" to="/compiler"><Code2 size={17}/> جرّب الكود</Link><Link className="btn" to="/quiz"><BookOpenCheck size={17}/> ابدأ اختبار سريع</Link></div></header>
+      <p className="text-cyan-200 text-xl text-right">افهم الفكرة، راجع الأمثلة، واختبر نفسك</p>
+      <div className="flex flex-wrap gap-3 mt-5"><Link className="btn btn-primary" to="/quiz"><BookOpenCheck size={17}/> ابدأ اختبار سريع</Link></div></header>
     <div className="glass mb-6"><div className="flex justify-between"><b>الذاكرة المحجوزة بالمذاكرة</b><span dir="ltr">{count} / 6 · {Math.round(count / 6 * 100)}%</span></div>
       <div className="grid grid-cols-6 gap-1 mt-3" role="progressbar" aria-valuenow={count} aria-valuemax={6}>{labs.map((l, i) => <div key={l.n} className={`h-8 rounded-md transition-all duration-500 ${i < count ? 'bg-cyan-400' : 'bg-white/10'}`} />)}</div>
       {last && <p className="mt-3">آخر لاب فتحته: <Link className="text-cyan-300 underline" to={'/lab/' + last.n}>Lab {last.n} {last.name}</Link></p>}</div>
@@ -74,13 +74,15 @@ const Fns = ({ f }: { f: [string, string][] }) => <ul>{f.map(([a, b]) => <li key
 function Explorer(p: P) {
   const l = labs.find(x => x.n === useParams().id) || labs[0]
   useEffect(() => { p.set(s => ({ ...s, last: l.n })); scrollTo(0, 0) }, [l.n])
-  return <div className="flex flex-col md:flex-row-reverse gap-4 items-start">
-    <aside className="glass flex md:flex-col gap-2 overflow-x-auto w-full md:w-60 md:sticky md:top-4">{labs.map(x => <Link key={x.n} dir="ltr" to={'/lab/' + x.n} className={`btn whitespace-nowrap ${x.n === l.n ? 'on' : ''}`}>{x.n} {x.name}{p.s.done[x.n] && ' ✓'}</Link>)}</aside>
-    <main className="flex-1 min-w-0 w-full">
-      <div className="glass"><h2>Lab {l.n}: {l.name}</h2><p>{l.sum}</p><List t="هتتعلم" items={l.goals} /><h3>الدوال والأوامر</h3><Fns f={l.fns} />{l.formulas && <List t="القوانين" items={l.formulas} />}</div>
+  return <div className="lab-explorer">
+    <aside className="lab-sidebar glass"><span className="eyebrow">اختار موضوع المذاكرة</span>{labs.map(x => <Link key={x.n} dir="ltr" to={'/lab/' + x.n} className={`lab-tab ${x.n === l.n ? 'on' : ''}`}><span className="lab-tab-number">{x.n}</span><span>{x.name}</span>{p.s.done[x.n] && <Check size={16}/>}</Link>)}</aside>
+    <main className="lab-main">
+      <header className="lab-hero glass"><div className="lab-hero-top"><span className="eyebrow">OS LAB · {l.n}</span><span className="lab-chip">{l.codes.length} أمثلة</span></div><h1>{l.name}</h1><p>{l.sum}</p><div className="lab-goals"><b>هتطلع من اللاب عارف:</b><div>{l.goals.map((goal,i)=><span key={goal}><i>{String(i+1).padStart(2,'0')}</i>{goal}</span>)}</div></div></header>
+      <section className="lab-section glass"><div className="lab-section-title"><span>01</span><div><h2>الدوال والأوامر</h2><p>أهم الأدوات اللي هتحتاجها في اللاب</p></div></div><div className="lab-function-list">{l.fns.map(([a,b])=><article className="lab-function" key={a}><code>{a}</code><p>{b}</p></article>)}</div>{l.formulas && <><h3 className="lab-subheading">القوانين</h3><List t="" items={l.formulas} /></>}</section>
+      <section className="lab-examples"><div className="lab-section-title"><span>02</span><div><h2>أمثلة الكود</h2><p>اقرأ الفكرة والسطور المهمة والنتيجة المتوقعة</p></div></div>{l.codes.map(c => <CodeCard key={l.n + c.title} c={c} />)}</section>
       {l.codes.map(c => <CodeCard key={l.n + c.title} c={c} />)}
       {l.n === '05' && <Fcfs />}{l.n === '07' && <Paging />}
-      <div className="glass"><h3>في الشغل الحقيقي</h3><p>{l.use}</p><List t="أخطاء شائعة" items={l.bad} /><List t="ملاحظات الامتحان" items={l.exam} /><h3>افتكرها كدا</h3><p>{l.trick}</p><Box {...p} id={l.n}>خلصت اللاب ده</Box></div>
+      <div className="lab-wrapup glass"><span className="eyebrow">03 · تثبيت المعلومة</span><h2>الفكرة في الشغل الحقيقي</h2><p>{l.use}</p><div className="lab-wrap-grid"><div><h3>خلي بالك من</h3><List t="" items={l.bad} /></div><div><h3>ملاحظات الامتحان</h3><List t="" items={l.exam} /></div></div><div className="lab-memory"><b>افتكرها كده</b><p>{l.trick}</p></div><Box {...p} id={l.n}>خلصت اللاب ده</Box></div>
     </main></div>
 }
 
@@ -139,28 +141,13 @@ function Quiz() {
   </section>
 }
 
-const labExamples = labs.flatMap(l => l.codes.map(c => ({lab:l.n, label:`Lab ${l.n} · ${c.title}`, code:c.code, expect:c.expect})))
-const starter = `using System;\n\nclass Program\n{\n    static void Main()\n    {\n        Console.WriteLine("Hello, OS Labs!");\n    }\n}`
-function Compiler() {
-  const frame = useRef<HTMLIFrameElement | null>(null)
-  const [selected, setSelected] = useState(-1)
-  const [showSimulation, setShowSimulation] = useState(false)
-  const sendCode = (code: string) => frame.current?.contentWindow?.postMessage({eventType:'populateCode', language:'csharp', files:[{name:'Program.cs', content:code}], stdin:'', result:{}}, 'https://onecompiler.com')
-  const example = selected >= 0 ? labExamples[selected] : null
-  return <section className="page-stack">
-    <header className="page-hero compiler-hero"><span className="eyebrow"><Code2 size={14}/> مساحة التجربة</span><h1>اكتب وشغّل الكود</h1><p>جرّب أمثلة كل اللابات: شغّل C# فعلياً أو اعرض النتيجة التعليمية المتوقعة.</p><div className="compiler-toolbar"><label>أمثلة اللابات <select value={selected} onChange={e => { setSelected(Number(e.target.value)); setShowSimulation(false) }}><option value={-1}>اختار مثال جاهز</option>{labExamples.map((x,i)=><option key={`${x.label}-${i}`} value={i}>{x.label}</option>)}</select></label><button className="btn" disabled={!example} onClick={() => { if (example) { sendCode(example.code); setShowSimulation(false) } }}>حمّل في المحرر</button><button className="btn btn-primary" disabled={!example} onClick={() => setShowSimulation(true)}>اعرض النتيجة المتوقعة</button></div><p className="compiler-note">المحاكاة بتعرض النتيجة التعليمية المتوقعة حسب المثال، ومش بتشغّل الكود. زر Run بيشغّل الكود فعلياً في OneCompiler؛ بعض أمثلة Windows أو الملفات قد لا تعمل هناك بسبب اختلاف البيئة.</p></header>
-    {showSimulation && example && <div className="simulation-panel glass" aria-live="polite"><div className="simulation-heading"><span className="eyebrow"><Sparkles size={14}/> نتيجة تعليمية محاكاة</span><b>Lab {example.lab} · {example.label.split(' · ')[1]}</b></div><pre className="simulation-output">{example.expect}</pre><p>دي النتيجة المتوقعة للمذاكرة، ومش ناتج تشغيل فعلي للكود.</p></div>}
-    <div className="compiler-frame"><iframe title="محرر C# وتشغيل الأكواد" src="https://onecompiler.com/embed/csharp?theme=dark&listenToEvents=true&codeChangeEvent=true&hideNew=true" allow="clipboard-read; clipboard-write" loading="lazy" ref={frame} onLoad={() => sendCode(starter)} /></div>
-  </section>
-}
-
 function App() {
   const [s, set] = useState(load)
   useEffect(() => { try { localStorage.setItem(KEY, JSON.stringify(s)) } catch { /* storage blocked */ } }, [s])
   return <HashRouter><div className="max-w-6xl mx-auto p-4">
     <nav className="glass site-nav !py-2 flex flex-wrap gap-2 items-center mb-4"><Cpu className="text-cyan-300" /><b dir="ltr" className="me-auto">OS LABS</b>
-      {[[ '/', 'الرئيسية'], ['/lab/02', 'اللابات'], ['/compiler', 'جرّب الكود'], ['/quiz', 'اختبار'], ['/revision', 'مراجعة']].map(([to, t]) => <NavLink key={to} to={to} end className={({ isActive }) => 'btn ' + (isActive ? 'on' : '')}>{t}</NavLink>)}</nav>
-    <Routes><Route path="/lab/:id" element={<Explorer s={s} set={set} />} /><Route path="/compiler" element={<Compiler />} /><Route path="/quiz" element={<Quiz />} /><Route path="/revision" element={<Revision />} /><Route path="*" element={<Home s={s} set={set} />} /></Routes>
+      {[[ '/', 'الرئيسية'], ['/lab/02', 'اللابات'], ['/quiz', 'اختبار'], ['/revision', 'مراجعة']].map(([to, t]) => <NavLink key={to} to={to} end className={({ isActive }) => 'btn ' + (isActive ? 'on' : '')}>{t}</NavLink>)}</nav>
+    <Routes><Route path="/lab/:id" element={<Explorer s={s} set={set} />} /><Route path="/quiz" element={<Quiz />} /><Route path="/revision" element={<Revision />} /><Route path="*" element={<Home s={s} set={set} />} /></Routes>
     <footer dir="ltr" className="text-center text-sm tracking-widest text-cyan-300 py-8">POWERED BY AYMAN EL-MASRY</footer>
   </div></HashRouter>
 }
