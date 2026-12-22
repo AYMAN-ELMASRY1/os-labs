@@ -1,0 +1,12 @@
+@import "tailwindcss";
+body{font-family:'Readex Pro',sans-serif;color:#e6f1ff;background:#070d1c radial-gradient(60rem 40rem at 100% 0,#10326b88,transparent),radial-gradient(40rem 30rem at 0 100%,#0a4f6655,transparent);background-attachment:fixed;min-height:100vh;line-height:1.8}
+.glass{background:#ffffff0b;border:1px solid #9fd8ff22;backdrop-filter:blur(16px);border-radius:20px;box-shadow:0 20px 50px #0005;padding:1.25rem;min-width:0}
+.btn{border:1px solid #22d3ee66;border-radius:10px;padding:.3rem .9rem;cursor:pointer;transition:.2s;display:inline-flex;gap:.4rem;align-items:center}
+.btn:hover,.on{background:#22d3ee22;border-color:#22d3ee}
+pre{direction:ltr;text-align:left;overflow:auto;background:#030712cc;border-radius:12px;padding:1rem;font:13px/1.7 'Fira Code',monospace}
+.k{color:#60a5fa}.s{color:#86efac}.c{color:#64748b}.n{color:#f0abfc}
+h2{font-size:1.25rem;font-weight:700;color:#67e8f9}h3{font-weight:600;margin:1rem 0 .3rem}
+input[type=number],input[type=search],input.f{background:#0008;border:1px solid #fff2;border-radius:10px;padding:.4rem .8rem;direction:ltr;max-width:100%}
+input[type=checkbox]{accent-color:#22d3ee;width:1.1rem;height:1.1rem}
+ul{list-style:disc;padding-inline-start:1.2rem}code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:#a5f3fc}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
