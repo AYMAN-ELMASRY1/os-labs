@@ -139,15 +139,15 @@ function Quiz() {
   </section>
 }
 
-const completeExamples = labs.flatMap(l => l.codes.filter(c => c.full).map(c => ({label:`Lab ${l.n} · ${c.title}`, code:c.code})))
+const completeExamples = labs.filter(l => l.n !== '02').flatMap(l => l.codes.filter(c => c.full).map(c => ({label:`Lab ${l.n} · ${c.title}`, code:c.code})))
 const starter = `using System;\n\nclass Program\n{\n    static void Main()\n    {\n        Console.WriteLine("Hello, OS Labs!");\n    }\n}`
 function Compiler() {
   const frame = useRef<HTMLIFrameElement | null>(null)
   const [selected, setSelected] = useState(-1)
   const sendCode = (code: string) => frame.current?.contentWindow?.postMessage({eventType:'populateCode', language:'csharp', files:[{name:'Program.cs', content:code}], stdin:'', result:{}}, 'https://onecompiler.com')
   return <section className="page-stack">
-    <header className="page-hero compiler-hero"><span className="eyebrow"><Code2 size={14}/> مساحة التجربة</span><h1>اكتب وشغّل الكود</h1><p>محرر C# مدمج. جرّب المثال أو اكتب برنامجك وشغّله من نفس الصفحة.</p><div className="compiler-toolbar"><label>أمثلة كاملة <select value={selected} onChange={e => setSelected(Number(e.target.value))}><option value={-1}>اختار مثال جاهز</option>{completeExamples.map((x,i)=><option key={x.label} value={i}>{x.label}</option>)}</select></label><button className="btn" disabled={selected < 0} onClick={() => sendCode(completeExamples[selected]?.code || starter)}>حمّل المثال</button></div><p className="compiler-note">ملاحظة: الكود بيتبعت إلى OneCompiler لتشغيله. متحطش بيانات شخصية أو أسرار في المحرر.</p></header>
-    <div className="compiler-frame"><iframe title="محرر C# وتشغيل الأكواد" src="https://onecompiler.com/embed/csharp?theme=dark" allow="clipboard-read; clipboard-write" loading="lazy" ref={frame} onLoad={() => sendCode(starter)} /></div>
+    <header className="page-hero compiler-hero"><span className="eyebrow"><Code2 size={14}/> مساحة التجربة</span><h1>اكتب وشغّل الكود</h1><p>محرر C# مدمج. جرّب المثال أو اكتب برنامجك وشغّله من نفس الصفحة.</p><div className="compiler-toolbar"><label>أمثلة كاملة <select value={selected} onChange={e => setSelected(Number(e.target.value))}><option value={-1}>اختار مثال جاهز</option>{completeExamples.map((x,i)=><option key={x.label} value={i}>{x.label}</option>)}</select></label><button className="btn" disabled={selected < 0} onClick={() => sendCode(completeExamples[selected]?.code || starter)}>حمّل المثال</button></div><p className="compiler-note">ملاحظة: الكود بيتبعت إلى OneCompiler لتشغيله. متحطش بيانات شخصية أو أسرار في المحرر. أكواد تشغيل العمليات الخاصة بـWindows ممكن متشتغلش في البيئة السحابية.</p></header>
+    <div className="compiler-frame"><iframe title="محرر C# وتشغيل الأكواد" src="https://onecompiler.com/embed/csharp?theme=dark&listenToEvents=true&codeChangeEvent=true&hideNew=true" allow="clipboard-read; clipboard-write" loading="lazy" ref={frame} onLoad={() => sendCode(starter)} /></div>
   </section>
 }
 
