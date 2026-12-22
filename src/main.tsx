@@ -139,14 +139,17 @@ function Quiz() {
   </section>
 }
 
-const completeExamples = labs.filter(l => l.n !== '02').flatMap(l => l.codes.filter(c => c.full).map(c => ({label:`Lab ${l.n} · ${c.title}`, code:c.code})))
+const labExamples = labs.flatMap(l => l.codes.map(c => ({lab:l.n, label:`Lab ${l.n} · ${c.title}`, code:c.code, expect:c.expect})))
 const starter = `using System;\n\nclass Program\n{\n    static void Main()\n    {\n        Console.WriteLine("Hello, OS Labs!");\n    }\n}`
 function Compiler() {
   const frame = useRef<HTMLIFrameElement | null>(null)
   const [selected, setSelected] = useState(-1)
+  const [showSimulation, setShowSimulation] = useState(false)
   const sendCode = (code: string) => frame.current?.contentWindow?.postMessage({eventType:'populateCode', language:'csharp', files:[{name:'Program.cs', content:code}], stdin:'', result:{}}, 'https://onecompiler.com')
+  const example = selected >= 0 ? labExamples[selected] : null
   return <section className="page-stack">
-    <header className="page-hero compiler-hero"><span className="eyebrow"><Code2 size={14}/> مساحة التجربة</span><h1>اكتب وشغّل الكود</h1><p>محرر C# مدمج. جرّب المثال أو اكتب برنامجك وشغّله من نفس الصفحة.</p><div className="compiler-toolbar"><label>أمثلة كاملة <select value={selected} onChange={e => setSelected(Number(e.target.value))}><option value={-1}>اختار مثال جاهز</option>{completeExamples.map((x,i)=><option key={x.label} value={i}>{x.label}</option>)}</select></label><button className="btn" disabled={selected < 0} onClick={() => sendCode(completeExamples[selected]?.code || starter)}>حمّل المثال</button></div><p className="compiler-note">ملاحظة: الكود بيتبعت إلى OneCompiler لتشغيله. متحطش بيانات شخصية أو أسرار في المحرر. أكواد تشغيل العمليات الخاصة بـWindows ممكن متشتغلش في البيئة السحابية.</p></header>
+    <header className="page-hero compiler-hero"><span className="eyebrow"><Code2 size={14}/> مساحة التجربة</span><h1>اكتب وشغّل الكود</h1><p>جرّب أمثلة كل اللابات: شغّل C# فعلياً أو اعرض النتيجة التعليمية المتوقعة.</p><div className="compiler-toolbar"><label>أمثلة اللابات <select value={selected} onChange={e => { setSelected(Number(e.target.value)); setShowSimulation(false) }}><option value={-1}>اختار مثال جاهز</option>{labExamples.map((x,i)=><option key={`${x.label}-${i}`} value={i}>{x.label}</option>)}</select></label><button className="btn" disabled={!example} onClick={() => { if (example) { sendCode(example.code); setShowSimulation(false) } }}>حمّل في المحرر</button><button className="btn btn-primary" disabled={!example} onClick={() => setShowSimulation(true)}>اعرض النتيجة المتوقعة</button></div><p className="compiler-note">المحاكاة بتعرض النتيجة التعليمية المتوقعة حسب المثال، ومش بتشغّل الكود. زر Run بيشغّل الكود فعلياً في OneCompiler؛ بعض أمثلة Windows أو الملفات قد لا تعمل هناك بسبب اختلاف البيئة.</p></header>
+    {showSimulation && example && <div className="simulation-panel glass" aria-live="polite"><div className="simulation-heading"><span className="eyebrow"><Sparkles size={14}/> نتيجة تعليمية محاكاة</span><b>Lab {example.lab} · {example.label.split(' · ')[1]}</b></div><pre className="simulation-output">{example.expect}</pre><p>دي النتيجة المتوقعة للمذاكرة، ومش ناتج تشغيل فعلي للكود.</p></div>}
     <div className="compiler-frame"><iframe title="محرر C# وتشغيل الأكواد" src="https://onecompiler.com/embed/csharp?theme=dark&listenToEvents=true&codeChangeEvent=true&hideNew=true" allow="clipboard-read; clipboard-write" loading="lazy" ref={frame} onLoad={() => sendCode(starter)} /></div>
   </section>
 }
