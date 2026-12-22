@@ -367,6 +367,55 @@ code {
 .lab-memory { margin: .8rem 0; padding: .8rem 1rem; background: rgba(34, 197, 94, .07); border-inline-start: 3px solid #4ade80; border-radius: 10px; }
 .lab-memory b { color: #86efac; }
 .lab-memory p { margin: .2rem 0 0; color: #e2e8f0; }
+.practical-note { margin: .8rem 0 0; padding: .85rem 1rem; color: #ffedd5; background: linear-gradient(100deg, rgba(234, 88, 12, .15), rgba(124, 45, 18, .12)); border: 1px solid rgba(251, 146, 60, .3); border-inline-start: 4px solid #fb923c; border-radius: 13px; }
+.practical-note b { color: #fdba74; }
+.practical-note p { margin: .2rem 0 0; }
+.viva-hero { background: radial-gradient(ellipse at 10% 5%, rgba(8, 145, 178, .18), transparent 45%), radial-gradient(ellipse at 90% 90%, rgba(99, 102, 241, .12), transparent 45%), rgba(15, 23, 42, .88); }
+.viva-hero h1 { margin: .45rem 0; color: #f8fafc; font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; }
+.viva-hero > p { max-width: 700px; color: #cbd5e1; }
+.viva-lecture-picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .7rem; margin-top: 1.3rem; }
+.viva-lecture-pick { display: grid; gap: .2rem; padding: .8rem .9rem; color: #dbeafe; text-align: right; background: rgba(2, 6, 23, .4); border: 1px solid rgba(148, 163, 184, .18); border-radius: 13px; cursor: pointer; transition: .18s; }
+.viva-lecture-pick small { color: #94a3b8; font-size: .72rem; }
+.viva-lecture-pick b { font-size: 1rem; }
+.viva-lecture-pick:hover, .viva-lecture-pick.active { color: #ecfeff; background: rgba(8, 145, 178, .16); border-color: rgba(103, 232, 249, .52); transform: translateY(-1px); }
+.viva-current { padding: 1rem 1.2rem; }
+.viva-current h2 { margin: .15rem 0; color: #f8fafc; font-size: 1.4rem; }
+.viva-current p { margin: 0; color: #a7b6c9; }
+.viva-tabs { display: flex; gap: .5rem; padding: .4rem; overflow-x: auto; background: rgba(15, 23, 42, .7); border: 1px solid rgba(148, 163, 184, .17); border-radius: 14px; }
+.viva-tabs button { flex: 1 0 auto; padding: .65rem .9rem; color: #cbd5e1; background: transparent; border: 1px solid transparent; border-radius: 10px; cursor: pointer; }
+.viva-tabs button:hover { color: white; background: rgba(148, 163, 184, .08); }
+.viva-tabs button.active { color: #a5f3fc; background: rgba(8, 145, 178, .18); border-color: rgba(103, 232, 249, .3); }
+.viva-explain-list { display: grid; gap: .75rem; }
+.viva-topic { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: .8rem; padding: 1rem 1.1rem; }
+.viva-topic-num { display: grid; width: 42px; height: 42px; place-items: center; color: #67e8f9; background: rgba(8, 145, 178, .14); border: 1px solid rgba(103, 232, 249, .2); border-radius: 13px; font: 800 .8rem ui-monospace, monospace; }
+.viva-topic h3 { margin: .1rem 0 .4rem; color: #f8fafc; font-size: 1.12rem; }
+.viva-topic p { margin: 0; color: #d4deea; line-height: 1.85; }
+.viva-topic aside { display: grid; gap: .2rem; margin-top: .7rem; padding: .65rem .8rem; color: #dbeafe; background: rgba(99, 102, 241, .09); border-inline-start: 3px solid #818cf8; border-radius: 0 10px 10px 0; line-height: 1.7; }
+.viva-topic aside b { color: #c7d2fe; font-size: .83rem; }
+.viva-summary-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: .8rem; }
+.viva-summary-card, .viva-focus-card { padding: 1.1rem 1.2rem; }
+.viva-summary-card h3, .viva-focus-card h3 { margin: .2rem 0 .8rem; color: #f8fafc; font-size: 1.15rem; }
+.viva-summary-card ol, .viva-focus-card ul { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.viva-summary-card li { display: flex; gap: .6rem; align-items: start; color: #dbe4ef; line-height: 1.65; }
+.viva-summary-card li span { flex: 0 0 auto; color: #67e8f9; font: 800 .75rem ui-monospace, monospace; }
+.viva-focus-card { background: linear-gradient(145deg, rgba(8, 145, 178, .1), rgba(15, 23, 42, .88)); }
+.viva-focus-card li { position: relative; padding-inline-start: 1rem; color: #cbd5e1; line-height: 1.7; }
+.viva-focus-card li::before { position: absolute; inset-inline-start: 0; color: #67e8f9; content: '•'; }
+.viva-question-list { display: grid; gap: .75rem; }
+.viva-question { padding: 1rem 1.1rem; }
+.viva-q-head { display: flex; justify-content: space-between; gap: .6rem; color: #94a3b8; font-size: .8rem; }
+.viva-q-head b { color: #67e8f9; }
+.viva-question h3 { margin: .55rem 0 .7rem; color: #f8fafc; font-size: 1.05rem; }
+.viva-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.viva-options button { display: flex; gap: .55rem; align-items: center; min-height: 44px; padding: .55rem .7rem; color: #dbe4ef; text-align: right; background: rgba(2, 6, 23, .35); border: 1px solid rgba(148, 163, 184, .17); border-radius: 10px; cursor: pointer; }
+.viva-options button:disabled { cursor: default; }
+.viva-options button > span { display: grid; flex: 0 0 25px; height: 25px; place-items: center; color: #67e8f9; background: rgba(8, 145, 178, .13); border-radius: 7px; font-size: .75rem; font-weight: 800; }
+.viva-options button > svg { margin-inline-start: auto; color: #86efac; }
+.viva-options button.correct { color: #dcfce7; background: rgba(22, 163, 74, .12); border-color: rgba(74, 222, 128, .46); }
+.viva-options button.incorrect { color: #fee2e2; background: rgba(220, 38, 38, .1); border-color: rgba(248, 113, 113, .38); }
+.viva-feedback { margin: .65rem 0 0; padding: .6rem .75rem; color: #dbeafe; background: rgba(148, 163, 184, .07); border-radius: 9px; line-height: 1.65; }
+.viva-feedback.good b { color: #86efac; }
+.viva-feedback.bad b { color: #fdba74; }
 
 @media (max-width: 640px) {
   .site-nav { justify-content: center; }
@@ -378,4 +427,9 @@ code {
   .lab-sidebar { position: static; display: flex; overflow-x: auto; }
   .lab-sidebar > .eyebrow { display: none; }
   .lab-tab { flex: 0 0 auto; }
+  .viva-lecture-picks { grid-template-columns: 1fr; }
+  .viva-summary-grid { grid-template-columns: 1fr; }
+  .viva-options { grid-template-columns: 1fr; }
+  .viva-topic { grid-template-columns: 36px minmax(0, 1fr); gap: .55rem; padding: .8rem; }
+  .viva-topic-num { width: 34px; height: 34px; border-radius: 10px; }
 }
