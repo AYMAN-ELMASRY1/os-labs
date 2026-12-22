@@ -1,12 +1,121 @@
 @import "tailwindcss";
-body{font-family:'Readex Pro',sans-serif;color:#e6f1ff;background:#070d1c radial-gradient(60rem 40rem at 100% 0,#10326b88,transparent),radial-gradient(40rem 30rem at 0 100%,#0a4f6655,transparent);background-attachment:fixed;min-height:100vh;line-height:1.8}
-.glass{background:#ffffff0b;border:1px solid #9fd8ff22;backdrop-filter:blur(16px);border-radius:20px;box-shadow:0 20px 50px #0005;padding:1.25rem;min-width:0}
-.btn{border:1px solid #22d3ee66;border-radius:10px;padding:.3rem .9rem;cursor:pointer;transition:.2s;display:inline-flex;gap:.4rem;align-items:center}
-.btn:hover,.on{background:#22d3ee22;border-color:#22d3ee}
-pre{direction:ltr;text-align:left;overflow:auto;background:#030712cc;border-radius:12px;padding:1rem;font:13px/1.7 'Fira Code',monospace}
-.k{color:#60a5fa}.s{color:#86efac}.c{color:#64748b}.n{color:#f0abfc}
-h2{font-size:1.25rem;font-weight:700;color:#67e8f9}h3{font-weight:600;margin:1rem 0 .3rem}
-input[type=number],input[type=search],input.f{background:#0008;border:1px solid #fff2;border-radius:10px;padding:.4rem .8rem;direction:ltr;max-width:100%}
-input[type=checkbox]{accent-color:#22d3ee;width:1.1rem;height:1.1rem}
-ul{list-style:disc;padding-inline-start:1.2rem}code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;color:#a5f3fc}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Readex Pro', sans-serif;
+  line-height: 1.8;
+  color: #f1f5f9;
+  background-color: #07111f;
+  background-image:
+    radial-gradient(60rem 40rem at 100% 0, rgba(14, 116, 144, .28), transparent 70%),
+    radial-gradient(40rem 30rem at 0 100%, rgba(30, 64, 175, .24), transparent 70%);
+  background-attachment: fixed;
+}
+
+.glass {
+  min-width: 0;
+  padding: 1.25rem;
+  color: #f1f5f9;
+  background: rgba(15, 23, 42, .88);
+  border: 1px solid rgba(148, 163, 184, .24);
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .38);
+  backdrop-filter: blur(16px);
+}
+
+.btn {
+  display: inline-flex;
+  gap: .4rem;
+  align-items: center;
+  padding: .3rem .9rem;
+  color: #f8fafc;
+  background: rgba(30, 41, 59, .9);
+  border: 1px solid rgba(103, 232, 249, .5);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.btn:hover,
+.on {
+  color: #fff;
+  background: rgba(8, 145, 178, .35);
+  border-color: #67e8f9;
+}
+
+pre {
+  direction: ltr;
+  overflow: auto;
+  padding: 1rem;
+  text-align: left;
+  background: rgba(2, 6, 23, .94);
+  border: 1px solid rgba(148, 163, 184, .16);
+  border-radius: 12px;
+  font: 13px/1.7 'Fira Code', monospace;
+}
+
+.k { color: #93c5fd; }
+.s { color: #86efac; }
+.c { color: #94a3b8; }
+.n { color: #f0abfc; }
+
+h2 {
+  color: #67e8f9;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+h3 {
+  margin: 1rem 0 .3rem;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+
+input[type=number],
+input[type=search],
+input.f {
+  max-width: 100%;
+  padding: .4rem .8rem;
+  color: #f8fafc;
+  direction: ltr;
+  background: rgba(2, 6, 23, .82);
+  border: 1px solid rgba(203, 213, 225, .32);
+  border-radius: 10px;
+}
+
+input::placeholder {
+  color: #94a3b8;
+}
+
+input[type=checkbox] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: #22d3ee;
+}
+
+ul {
+  padding-inline-start: 1.2rem;
+  list-style: disc;
+}
+
+code {
+  overflow-wrap: anywhere;
+  color: #a5f3fc;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
